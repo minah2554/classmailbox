@@ -4,3 +4,6 @@ _private/
 # 운영체제 임시 파일
 .DS_Store
 Thumbs.db
+
+# 압축 백업 (_private 포함될 수 있음)
+*.zip
