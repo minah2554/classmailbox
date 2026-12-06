@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>📮 우리 반 우체통</title>
+<meta name="theme-color" content="#1C2A44">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="우리 반 우체통">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
@@ -2552,8 +2559,12 @@ button{font-family:inherit;cursor:pointer}
 .pg-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:6mm 7mm}
 .pg-cell{display:flex;align-items:center;justify-content:center;font-size:4.05mm;overflow:hidden;padding:3mm}
 .print-bar{position:fixed;top:12px;right:12px;z-index:9;display:flex;gap:8px}
+/* ================= 푸터 ================= */
+#sitefoot{background:var(--wall);color:rgba(255,255,255,.7);text-align:center;font-size:12px;line-height:1.7;padding:14px 16px}
+#sitefoot .sep{margin:0 8px;opacity:.5}
 @page{size:A4;margin:0}
 @media print{
+  #sitefoot{display:none}
   #print{background:none}
   .print-bar{display:none}
   .pg{margin:0;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -2563,6 +2574,8 @@ button{font-family:inherit;cursor:pointer}
 </head>
 <body>
 <div id="app"><div id="boot" style="padding:40px;text-align:center;font-size:20px;color:#555">📮 불러오는 중…</div></div>
+<!-- 버전 규칙: 수정할 때마다 올리기 (작은 수정 v1.0→v1.1, 주요 기능 추가 v2.0) -->
+<footer id="sitefoot">© 2026 MINARI STUDIO. All rights reserved.<span class="sep">|</span>Class Mailbox Web App v1.0<br></footer>
 <div id="fatal" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:99;background:#B8352B;color:#fff;padding:14px 18px;font-size:16px;line-height:1.5"></div>
 <script>
 window.addEventListener('error',function(e){ if(!e||!e.message)return;
@@ -3093,6 +3106,7 @@ function viewPrint(db){
 /* ================= 시작 ================= */
 (async()=>{
   const db=await initBackend();
+  if(MODE==='tv')$('#sitefoot').hidden=true; // TV 화면은 전체화면이라 푸터 숨김
   ({tv:viewTV,write:viewWrite,admin:viewAdmin,print:viewPrint}[MODE]||viewHome)(db);
 })();
 </script>
