@@ -1,0 +1,19 @@
+{
+  "rules": {
+    "rooms": {
+      "$room": {
+        ".read": true,
+        "settings": {
+          ".write": "auth != null"
+        },
+        "letters": {
+          ".write": "auth != null",
+          "$id": {
+            ".write": "auth != null || (!data.exists() && newData.exists())",
+            ".validate": "newData.hasChildren(['tpl', 'text', 'ts', 'status']) && newData.child('text').isString() && newData.child('text').val().length <= 200 && (auth != null || (root.child('rooms/' + $room + '/settings/approval').val() == true && newData.child('status').val() == 'pending') || (root.child('rooms/' + $room + '/settings/approval').val() != true && newData.child('status').val() == 'ok'))"
+          }
+        }
+      }
+    }
+  }
+}
