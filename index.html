@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>📮 우리 반 우체통</title>
+<title>우리 반 우체통</title>
 <meta name="theme-color" content="#1C2A44">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -2365,10 +2365,10 @@ button{font-family:inherit;cursor:pointer}
 .lt-stk.s2{left:-.3em;top:-.35em;transform:rotate(-12deg)}
 /* 1. 선생님께 : 줄노트 + 빨간 우표 */
 .lt-teacher{border-left:.35em solid var(--accent)}
-.pstamp{flex:none;width:2.4em;height:2.9em;display:grid;place-items:center;font-size:1em;
+.pstamp{flex:none;width:2.4em;height:2.9em;display:grid;align-items:center;justify-items:center;font-size:1em;
   background:radial-gradient(circle,transparent .16em,#fff .17em) -.2em -.2em/.4em .4em;padding:.2em;transform:rotate(6deg);
   filter:drop-shadow(0 .05em .1em rgba(0,0,0,.25))}
-.pstamp span{display:grid;place-items:center;width:100%;height:100%;background:var(--accent);font-size:1.25em}
+.pstamp span{display:grid;align-items:center;justify-items:center;width:100%;height:100%;background:var(--accent);font-size:1.25em}
 /* 2. 친구에게 : 모눈 쪽지 + 마스킹테이프 */
 .lt-friend{border-radius:.25em;background-color:var(--paper);
   background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
@@ -2378,7 +2378,7 @@ button{font-family:inherit;cursor:pointer}
   box-shadow:0 .05em .15em rgba(0,0,0,.15)}
 /* 3. 올해 최고의 순간 : 폴라로이드 */
 .lt-moment{background:#FFFEFA;padding:.9em .9em 1em;border-radius:.2em;transform:rotate(1deg)}
-.pol-photo{position:relative;height:7.2em;border-radius:.15em;display:grid;place-items:center;overflow:hidden;
+.pol-photo{position:relative;height:7.2em;border-radius:.15em;display:grid;align-items:center;justify-items:center;overflow:hidden;
   background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.65),transparent 45%),linear-gradient(160deg,var(--paper),var(--accent2))}
 .pol-emo{font-size:3.6em;letter-spacing:.1em;filter:drop-shadow(0 .05em .08em rgba(0,0,0,.25))}
 .pol-tag{position:absolute;left:.6em;bottom:.5em;font-family:'Jua';font-size:.85em;color:#fff;background:rgba(0,0,0,.28);padding:.15em .55em;border-radius:1em}
@@ -2397,7 +2397,7 @@ button{font-family:inherit;cursor:pointer}
 .lt-future .lt-head{flex-direction:column;gap:.15em}
 .open-lbl{font-size:.72em;letter-spacing:.08em;color:var(--accent);border:1px solid var(--accent);border-radius:1em;padding:.1em .7em;opacity:.85}
 .seal{position:absolute;top:-1.15em;left:50%;transform:translateX(-50%);width:2.5em;height:2.5em;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#E3646C,#9E2731 70%);color:#F7D9A8;display:grid;place-items:center;font-size:1em;
+  background:radial-gradient(circle at 35% 30%,#E3646C,#9E2731 70%);color:#F7D9A8;display:grid;align-items:center;justify-items:center;font-size:1em;
   box-shadow:0 .1em .25em rgba(0,0,0,.35),inset 0 0 0 .22em rgba(0,0,0,.12)}
 
 /* ================= 우표 (벽에 붙는 작은 편지) ================= */
@@ -2441,7 +2441,7 @@ button{font-family:inherit;cursor:pointer}
 .tv-qr img{display:block;width:19vh;height:19vh;image-rendering:pixelated}
 .tv-qr p{margin:1vh 0 0;font-family:'Jua';font-size:2.3vh;color:var(--red)}
 .tv-qr .qr-fallback{width:19vh;font-size:1.4vh;word-break:break-all}
-#stage{position:fixed;top:0;right:0;bottom:0;left:0;z-index:5;display:grid;place-items:center;pointer-events:none}
+#stage{position:fixed;top:0;right:0;bottom:0;left:0;z-index:5;display:grid;align-items:center;justify-items:center;pointer-events:none}
 #stage>*{grid-area:1/1}
 #stage.dark{background:rgba(10,16,30,.55);transition:background .5s}
 .card-wrap{font-size:2.75vw;font-size:min(2.75vw,4.3vh);will-change:transform}
@@ -2453,7 +2453,7 @@ button{font-family:inherit;cursor:pointer}
   -webkit-clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%)}
 .env-front .pocket::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(to top right,transparent 49.6%,rgba(0,0,0,.08) 50%,transparent 50.4%),linear-gradient(to top left,transparent 49.6%,rgba(0,0,0,.08) 50%,transparent 50.4%)}
 .env-flap{position:absolute;left:0;right:0;top:0;height:58%;background:#E2BE85;-webkit-clip-path:polygon(0 0,100% 0,50% 100%);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;backface-visibility:visible}
-.env-stamp{position:absolute;right:6%;bottom:12%;width:calc(var(--ew)*.12);height:calc(var(--ew)*.15);background:var(--red);display:grid;place-items:center;
+.env-stamp{position:absolute;right:6%;bottom:12%;width:calc(var(--ew)*.12);height:calc(var(--ew)*.15);background:var(--red);display:grid;align-items:center;justify-items:center;
   font-size:calc(var(--ew)*.07);outline:.4vh dashed #fff;outline-offset:-.8vh;transform:rotate(5deg)}
 .env-to{position:absolute;left:8%;bottom:16%;font-family:'Nanum Pen Script';font-size:calc(var(--ew)*.075);color:#6b4a2b}
 .tv-tools{position:absolute;left:2vw;bottom:2.5vh;z-index:6;display:flex;gap:1vh;opacity:.15;transition:opacity .3s}
@@ -2469,20 +2469,20 @@ button{font-family:inherit;cursor:pointer}
 .w-wrap{max-width:480px;margin:0 auto;padding:0 16px}
 .w-head{display:flex;align-items:center;gap:12px;padding:18px 0 10px}
 .w-logo{font-size:40px;line-height:1}
-.w-head h1{font-family:'Jua';font-size:22px;margin:0;color:var(--red-d)}
+.w-head h1{font-family:'Jua';font-size:22px;margin:0;color:var(--red-d);font-weight:400}
 .w-head p{margin:2px 0 0;font-size:13px;opacity:.7}
 .steps{display:flex;gap:6px;margin:4px 0 14px}
 .steps span{flex:1;text-align:center;font-family:'Jua';font-size:13px;padding:7px 0;border-radius:20px;background:#fff;color:#aaa;border:1px solid #eee}
 .steps span.on{background:var(--red);color:#fff;border-color:var(--red)}
 .steps span.done{background:#FBD9D5;color:var(--red-d);border-color:#FBD9D5}
-#write h2{font-family:'Jua';font-size:20px;margin:6px 0 12px}
+#write h2{font-family:'Jua';font-size:20px;margin:6px 0 12px;font-weight:400}
 #write h3{font-family:'Jua';font-size:16px;margin:18px 0 8px}
 #write h3 small{font-family:'Gowun Dodum';font-size:12px;opacity:.6}
 .tpl-grid{display:grid;gap:10px}
 .tpl-card{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:2px solid transparent;border-radius:16px;padding:14px;
   box-shadow:0 3px 10px rgba(0,0,0,.06);transition:transform .15s}
 .tpl-card:active{transform:scale(.97)}
-.tpl-ic{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:28px}
+.tpl-ic{flex:none;width:52px;height:52px;border-radius:14px;display:grid;align-items:center;justify-items:center;font-size:28px}
 .tpl-card b{font-family:'Jua';font-size:17px;font-weight:400;display:block}
 .tpl-card span{font-size:13px;opacity:.65}
 .pv{font-size:4.1vw;font-size:min(4.1vw,19px);display:flex;justify-content:center;padding:1.2em .6em 1em}
@@ -2575,7 +2575,7 @@ button{font-family:inherit;cursor:pointer}
 <body>
 <div id="app"><div id="boot" style="padding:40px;text-align:center;font-size:20px;color:#555">📮 불러오는 중…</div></div>
 <!-- 버전 규칙: 수정할 때마다 올리기 (작은 수정 v1.0→v1.1, 주요 기능 추가 v2.0) -->
-<footer id="sitefoot">© 2026 MINARI STUDIO. All rights reserved.<span class="sep">|</span>Class Mailbox Web App v1.1<br></footer>
+<footer id="sitefoot">© 2026 MINARI STUDIO. All rights reserved.<span class="sep">|</span>Class Mailbox Web App v1.2<br></footer>
 <div id="fatal" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:99;background:#B8352B;color:#fff;padding:14px 18px;font-size:16px;line-height:1.5"></div>
 <script>
 window.addEventListener('error',function(e){ if(!e||!e.message)return;
@@ -2866,7 +2866,12 @@ function viewTV(db){
   $('#tFull').onclick=()=>{const d=document,e=d.documentElement;
     try{if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);}
       else{const p=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);if(p&&p.catch)p.catch(()=>{});}}catch(err){}};
-  $('#tSound').onclick=()=>{if(audio){audio.close();audio=null;$('#tSound').textContent='🔕 소리 켜기';}else{audio=new(window.AudioContext||window.webkitAudioContext)();$('#tSound').textContent='🔔 소리 켜짐';chime();}};
+  $('#tSound').onclick=()=>{if(audio){audio.close();audio=null;$('#tSound').textContent='🔕 소리 켜기';}else{audio=new(window.AudioContext||window.webkitAudioContext)();$('#tSound').textContent='🔔 소리 켜짐';chime();playBgm(audio);}};
+  // 배경음악: WebAudio 버퍼로 반복해야 <audio loop>보다 이음매가 매끄러워요. 콜백형 decodeAudioData는 오래된 크롬 대응.
+  function playBgm(ctx){const x=new XMLHttpRequest();x.open('GET','bgm.mp3');x.responseType='arraybuffer';
+    x.onload=()=>{if(audio!==ctx||x.status>=400)return;ctx.decodeAudioData(x.response,b=>{if(audio!==ctx)return;
+      const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;s.loop=true;s.loopEnd=Math.min(38.4,b.duration);g.gain.value=.35;s.connect(g);g.connect(ctx.destination);s.start();},()=>{});};
+    x.send();}
   if($('#tTest'))$('#tTest').onclick=()=>{const s=SAMPLES[Math.floor(Math.random()*SAMPLES.length)];db.add(Object.assign({},s,{ts:Date.now(),status:'ok'}));};
   let mt;addEventListener('mousemove',()=>{$('#tools').classList.add('show');clearTimeout(mt);mt=setTimeout(()=>$('#tools').classList.remove('show'),2500);});
   function chime(){if(!audio)return;const t=audio.currentTime;[784,1175,1568].forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=f;
