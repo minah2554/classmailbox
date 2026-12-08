@@ -2343,9 +2343,13 @@ const CONFIG = {
   --wall:#1C2A44; --wall2:#243659; --red:#E04B3F; --red-d:#B8352B; --cream:#FFF6E5;
   --gold:#F2C14E; --mint:#8FD3B6; --ink:#2B2B3A;
 }
-/* TV 제목·도착 개수용 (카페24 써라운드 에어, 눈누 CDN) */
-@font-face{font-family:'Cafe24SurroundAir';src:url('https://gcore.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/Cafe24SsurroundAir.woff') format('woff');font-weight:normal;font-display:swap}
 *{box-sizing:border-box}
+h1,h2,h3{font-weight:400} /* 제목은 모두 주아체: 가짜 볼드 없이 */
+/* 단색 선 아이콘 (lucide 계열 모양, 글자색을 따라감) */
+.ic{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.4em;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* 상태 점 */
+.dot{display:inline-block;width:.55em;height:.55em;border-radius:50%;margin-right:.45em;vertical-align:.08em;background:#9AA3B2}
+.dot.ok{background:#2E9E6A} .dot.wait{background:#E0A526} .dot.err{background:var(--red)} .dot.off{background:#B4B4B4}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%}
 body{font-family:'Gowun Dodum',system-ui,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
@@ -2425,16 +2429,15 @@ button{font-family:inherit;cursor:pointer}
 #tv::before{content:"";position:absolute;top:0;right:0;bottom:0;left:0;opacity:.07;pointer-events:none;
   background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:4vmin 4vmin}
 .tv-head{position:absolute;left:0;right:0;top:0;padding:2.2vh 3vw 0;display:flex;justify-content:space-between;align-items:flex-start;z-index:3}
-.tv-head h1{font-family:'Cafe24SurroundAir','Jua',sans-serif;font-weight:400;font-size:5vh;margin:0;letter-spacing:.02em;text-shadow:0 .3vh 0 rgba(0,0,0,.25)}
+.tv-head h1{font-family:'Jua';font-size:5vh;margin:0;letter-spacing:.02em;text-shadow:0 .3vh 0 rgba(0,0,0,.25)}
 .tv-head p{margin:.4vh 0 0;font-size:2.3vh;opacity:.8}
-.tv-count{font-family:'Cafe24SurroundAir','Jua',sans-serif;font-size:3vh;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:1vh 2vh;border-radius:5vh;white-space:nowrap}
+.tv-count{font-family:'Jua';font-size:3vh;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:1vh 2vh;border-radius:5vh;white-space:nowrap}
 .tv-count b{color:var(--gold);font-size:1.3em;font-weight:400}
 #wall{position:absolute;top:0;right:0;bottom:0;left:0;z-index:1}
 .tv-center{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);text-align:center;z-index:2;transition:opacity .5s}
 .tv-center.hide{opacity:0}
-.mbox{font-size:20vh;line-height:1;filter:drop-shadow(0 1.5vh 1.5vh rgba(0,0,0,.35));display:inline-block;animation:sway 3.5s ease-in-out infinite}
-.mbox.bump{animation:bump .7s ease}
-@keyframes sway{50%{transform:rotate(-3deg) translateY(-.8vh)}}
+.mbox{font-size:20vh;line-height:1;filter:drop-shadow(0 1.5vh 1.5vh rgba(0,0,0,.35));display:inline-block}
+.mbox.bump{animation:bump .7s ease} /* 편지가 도착할 때만 움직임 */
 @keyframes bump{30%{transform:scale(1.18) rotate(4deg)}60%{transform:scale(.95)}}
 .tv-center p{font-family:'Jua';font-size:3.2vh;margin:2vh 0 0;opacity:.9}
 .tv-center small{display:block;font-size:2.1vh;opacity:.6;margin-top:.8vh}
@@ -2447,7 +2450,7 @@ button{font-family:inherit;cursor:pointer}
 #stage>*{grid-area:1/1}
 #stage.dark{background:rgba(10,16,30,.55);transition:background .5s}
 .card-wrap{font-size:2.75vw;font-size:min(2.75vw,4.3vh);will-change:transform}
-.arrive{font-family:'Jua';font-size:3.4vh;color:var(--gold);align-self:start;margin-top:9vh;text-shadow:0 .3vh 0 rgba(0,0,0,.3)}
+.arrive{font-family:'Jua';font-size:3.4vh;color:var(--gold);align-self:start;margin-top:16vh;text-shadow:0 .3vh 0 rgba(0,0,0,.3)}
 .env{position:relative;width:var(--ew);height:var(--eh)}
 .env-back{position:absolute;top:0;right:0;bottom:0;left:0;background:#E7C99A;border-radius:1vh;box-shadow:0 2vh 4vh rgba(0,0,0,.4)}
 .env-front{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none}
@@ -2484,9 +2487,10 @@ button{font-family:inherit;cursor:pointer}
 .tpl-card{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:2px solid transparent;border-radius:16px;padding:14px;
   box-shadow:0 3px 10px rgba(0,0,0,.06);transition:transform .15s}
 .tpl-card:active{transform:scale(.97)}
-.tpl-ic{flex:none;width:52px;height:52px;border-radius:14px;display:grid;align-items:center;justify-items:center;font-size:28px}
-.tpl-card b{font-family:'Jua';font-size:17px;font-weight:400;display:block}
-.tpl-card span{font-size:13px;opacity:.65}
+.tpl-pv{flex:none;width:96px;height:76px;font-size:4.2px;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none}
+.tpl-pv .lt{flex:none}
+.tpl-card>span>b{font-family:'Jua';font-size:17px;font-weight:400;display:block}
+.tpl-card>span>b+span{font-size:13px;opacity:.65}
 .pv{font-size:4.1vw;font-size:min(4.1vw,19px);display:flex;justify-content:center;padding:1.2em .6em 1em}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:2px solid #e8e2d6;background:#fff;border-radius:22px;padding:8px 14px;font-size:14px;display:flex;align-items:center;gap:6px}
@@ -2577,7 +2581,7 @@ button{font-family:inherit;cursor:pointer}
 <body>
 <div id="app"><div id="boot" style="padding:40px;text-align:center;font-size:20px;color:#555">📮 불러오는 중…</div></div>
 <!-- 버전 규칙: 수정할 때마다 올리기 (작은 수정 v1.0→v1.1, 주요 기능 추가 v2.0) -->
-<footer id="sitefoot">© 2026 MINARI STUDIO. All rights reserved.<span class="sep">|</span>Class Mailbox Web App v1.3<br></footer>
+<footer id="sitefoot">© 2026 MINARI STUDIO. All rights reserved.<span class="sep">|</span>Class Mailbox Web App v1.4<br></footer>
 <div id="fatal" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:99;background:#B8352B;color:#fff;padding:14px 18px;font-size:16px;line-height:1.5"></div>
 <script>
 window.addEventListener('error',function(e){ if(!e||!e.message)return;
@@ -2624,6 +2628,18 @@ const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+// 단색 선 아이콘 (lucide 모양을 단순화, ISC 라이선스)
+const ICONS={
+  tv:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M17 2l-5 5-5-5"/>',
+  pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  print:'<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+  settings:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+  full:'<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>',
+  vol:'<path d="M11 5L6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/>',
+  mute:'<path d="M11 5L6 9H2v6h4l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/>',
+  mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/>'
+};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
 function hash(s){let h=2166136261;for(const ch of String(s)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
 function rng(seed){return()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function isBad(...txt){const s=txt.join(' ').toLowerCase().replace(/[\s.\-_*~!?,·0-9]/g,'');return BAD.some(w=>s.includes(w));}
@@ -2744,19 +2760,19 @@ function viewHome(db){
   $('#app').innerHTML=`<div class="panel"><div class="panel-in">
     <h1>📮 우리 반 우체통</h1>
     <p style="margin:0;opacity:.7">1년을 마무리하는 움직이는 방명록 · 방 코드 <b>${esc(ROOM)}</b>
-      <span class="status ${demo?'demo':''}" style="margin-left:6px">${demo?(fbError?'⚠️ Firebase 연결 실패 → 데모 모드':'🧪 데모 모드 (같은 브라우저 탭끼리만 연결)'):'🔥 Firebase 연결됨'}</span></p>
+      <span class="status ${demo?'demo':''}" style="margin-left:6px">${demo?(fbError?'<i class="dot err"></i>Firebase 연결 실패 → 데모 모드':'<i class="dot wait"></i>데모 모드 (같은 브라우저 탭끼리만 연결)'):'<i class="dot ok"></i>Firebase 연결됨'}</span></p>
     <div class="box"><h2>1. 화면 열기</h2>
       <div class="big-links">
-        <a href="${link('tv')}">📺 TV 화면<small>교실 TV·전자칠판에 띄우기 (F11 전체화면)</small></a>
-        <a class="w" href="${link('write')}">✍️ 학생 편지 쓰기<small>QR로 접속하는 화면</small></a>
-        <a class="a" href="${link('admin')}">🔧 교사 관리<small>승인·숨기기·모아보기 인쇄</small></a>
+        <a href="${link('tv')}">${ic('tv')}TV 화면<small>교실 TV·전자칠판에 띄우기 (F11 전체화면)</small></a>
+        <a class="w" href="${link('write')}">${ic('pen')}학생 편지 쓰기<small>QR로 접속하는 화면</small></a>
+        <a class="a" href="${link('admin')}">${ic('settings')}교사 관리<small>승인·숨기기·모아보기 인쇄</small></a>
       </div></div>
     <div class="box"><h2>2. 학생용 QR</h2>
       <div class="row" style="align-items:flex-start;gap:20px"><div class="qrbox">${qrImg(link('write'))}</div>
       <div class="links" style="flex:1;min-width:220px"><p style="margin-top:0">TV 화면 오른쪽 아래에도 같은 QR이 떠요.</p><a href="${link('write')}">${esc(link('write'))}</a>
-      <p style="font-size:13px;opacity:.7">💡 반마다 주소 끝의 <code>room=</code> 값을 다르게 하면 여러 반을 따로 운영할 수 있어요.</p>
+      <p style="font-size:13px;opacity:.7">반마다 주소 끝의 <code>room=</code> 값을 다르게 하면 여러 반을 따로 운영할 수 있어요.</p>
       <div class="row"><input type="text" id="roomIn" placeholder="방 코드 (예: 2-3)" value="${esc(ROOM)}"><button class="pbtn" id="roomGo">방 바꾸기</button></div></div></div></div>
-    ${demo?`<div class="box guide"><h2>3. 🔥 Firebase 연결하기 (학생 폰과 TV를 실제로 연결하려면 필요해요)</h2>
+    ${demo?`<div class="box guide"><h2>3. Firebase 연결하기 (학생 폰과 TV를 실제로 연결하려면 필요해요)</h2>
       <ol>
         <li><a href="https://console.firebase.google.com" target="_blank">Firebase 콘솔</a>에서 <b>프로젝트 추가</b></li>
         <li><b>Realtime Database</b> 만들기 → <b>규칙</b> 탭에 저장소의 <code>database.rules.json</code> 내용을 붙여넣고 게시</li>
@@ -2777,25 +2793,25 @@ function viewWrite(db){
   $('#app').innerHTML=`<div id="write"><div class="w-wrap">
     <header class="w-head"><div class="w-logo">📮</div><div><h1 id="wTitle"></h1><p id="wSub"></p></div></header>
     <div class="steps" id="steps"><span>1 편지지</span><span>2 꾸미기</span><span>3 쓰기</span></div>
-    <section id="ws1"><h2>어떤 편지를 쓸까요? ✉️</h2><div class="tpl-grid" id="tplGrid"></div></section>
+    <section id="ws1"><h2>어떤 편지를 쓸까요?</h2><div class="tpl-grid" id="tplGrid"></div></section>
     <section id="ws2" hidden><div class="pv" id="pv2"></div>
       <h3>편지지 색</h3><div class="chips" id="colorChips"></div>
       <h3>스티커 <small>(최대 2개 · 다시 누르면 빠져요)</small></h3><div class="chips" id="stkChips"></div>
-      <div class="nav"><button class="btn ghost" data-go="1">이전</button><button class="btn" data-go="3">다음 ✏️</button></div></section>
+      <div class="nav"><button class="btn ghost" data-go="1">이전</button><button class="btn" data-go="3">다음</button></div></section>
     <section id="ws3" hidden><div class="pv" id="pv3"></div>
       <label id="toWrap">받는 친구<input type="text" id="inTo" maxlength="10" placeholder="예: 민준 (이름만)"></label>
       <label>하고 싶은 말<textarea id="inText" maxlength="${CONFIG.maxChars}" rows="4"></textarea><span class="cnt"><b id="cnt">0</b>/${CONFIG.maxChars}</span></label>
       <label>보내는 사람<input type="text" id="inFrom" maxlength="8" placeholder="이름 또는 별명"></label>
       <label class="chk"><input type="checkbox" id="inAnon"> 이름 숨기고 익명으로 보내기</label>
       <p class="err" id="wErr"></p>
-      <div class="nav"><button class="btn ghost" data-go="2">이전</button><button class="btn red" id="btnSend">📮 우체통에 넣기</button></div></section>
+      <div class="nav"><button class="btn ghost" data-go="2">이전</button><button class="btn red" id="btnSend">우체통에 넣기</button></div></section>
     <section id="ws4" hidden><div class="done-box"><div class="big">📮</div><h2>배달 완료!</h2>
-      <p id="doneMsg"></p><button class="btn red" id="btnAgain" style="width:100%;margin-top:14px">✉️ 한 통 더 쓰기</button></div></section>
+      <p id="doneMsg"></p><button class="btn red" id="btnAgain" style="width:100%;margin-top:14px">한 통 더 쓰기</button></div></section>
   </div></div>`;
   let sReady;const sReadyP=new Promise(r=>{sReady=r;});
   db.onSettings(raw=>{S=settingsOf(raw);sReady();$('#wTitle').textContent=`${S.title} 우체통`;$('#wSub').textContent=S.subtitle;});
   $('#tplGrid').innerHTML=TEMPLATES.map(t=>`<button class="tpl-card" data-t="${t.id}">
-    <span class="tpl-ic" style="background:${t.colors[0].paper}">${t.icon}</span><span><b>${t.name}</b><span>${t.desc}</span></span></button>`).join('');
+    <span class="tpl-pv">${renderLetter({tpl:t.id,color:0,stk:[],text:t.ph,to:'',from:'',anon:true})}</span><span><b>${t.name}</b><span>${t.desc}</span></span></button>`).join('');
   $$('.tpl-card').forEach(b=>b.onclick=()=>{d.tpl=b.dataset.t;d.color=0;go(2);});
   $$('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
   const inTo=$('#inTo'),inText=$('#inText'),inFrom=$('#inFrom'),inAnon=$('#inAnon');
@@ -2825,12 +2841,12 @@ function viewWrite(db){
   $('#btnSend').onclick=async()=>{
     const err=$('#wErr');err.textContent='';
     const text=d.text.trim();
-    if(TPL[d.tpl].needTo&&!d.to.trim())return err.textContent='받는 친구 이름을 써 주세요 🙂';
+    if(TPL[d.tpl].needTo&&!d.to.trim())return err.textContent='받는 친구 이름을 써 주세요';
     if(text.length<5)return err.textContent='조금만 더 길게 써 볼까요? (5글자 이상)';
     if(!d.anon&&!d.from.trim())return err.textContent='이름(별명)을 쓰거나 익명을 체크해 주세요';
-    if(isBad(text,d.to,d.from))return err.textContent='앗, 바른 말로 다시 써 볼까요? 🙏';
+    if(isBad(text,d.to,d.from))return err.textContent='앗, 바른 말로 다시 써 볼까요?';
     const last=+localStorage.getItem('mb_last')||0,wait=CONFIG.cooldownSeconds*1000-(Date.now()-last);
-    if(wait>0)return err.textContent=`${Math.ceil(wait/1000)}초 뒤에 보낼 수 있어요 ⏳`;
+    if(wait>0)return err.textContent=`${Math.ceil(wait/1000)}초 뒤에 보낼 수 있어요`;
     const btn=$('#btnSend');btn.disabled=true;btn.textContent='보내는 중…';
     await Promise.race([sReadyP,sleep(4000)]);
     const letter={tpl:d.tpl,color:d.color,stk:d.stk.slice(0,2),text,to:TPL[d.tpl].needTo?d.to.trim():'',from:d.anon?'':d.from.trim(),anon:d.anon,
@@ -2839,10 +2855,10 @@ function viewWrite(db){
       await Promise.race([db.add(letter),sleep(8000).then(()=>{throw new Error('timeout');})]);
       localStorage.setItem('mb_last',Date.now());if(!d.anon)localStorage.setItem('mb_name',d.from.trim());
       const card=$('#pv3 .lt');card&&card.classList.add('flyout');await sleep(850);
-      $('#doneMsg').innerHTML=S.approval?'선생님이 확인한 뒤에<br>TV 화면에 편지가 펼쳐져요 💌':'지금 TV 화면을 봐 주세요!<br>내 편지가 곧 펼쳐져요 💌';
+      $('#doneMsg').innerHTML=S.approval?'선생님이 확인한 뒤에<br>TV 화면에 편지가 펼쳐져요':'지금 TV 화면을 봐 주세요!<br>내 편지가 곧 펼쳐져요';
       go(4);
     }catch(e){err.textContent='전송에 실패했어요. 와이파이를 확인하고 다시 눌러 주세요.';}
-    btn.disabled=false;btn.textContent='📮 우체통에 넣기';
+    btn.disabled=false;btn.textContent='우체통에 넣기';
   };
   $('#btnAgain').onclick=()=>{Object.assign(d,{tpl:null,color:0,stk:[],text:'',to:''});inText.value='';inTo.value='';$('#cnt').textContent=0;go(1);};
   go(1);
@@ -2854,12 +2870,12 @@ function viewTV(db){
   const stamps=new Map(), revealed=new Set(), queue=[];
   $('#app').innerHTML=`<div id="tv">
     <div class="snow" id="snow"></div>
-    <header class="tv-head"><div><h1 id="tvTitle"></h1><p id="tvSub"></p></div><div class="tv-count">📬 <b id="tvCount">0</b>통 도착</div></header>
+    <header class="tv-head"><div><h1 id="tvTitle"></h1><p id="tvSub"></p></div><div class="tv-count"><b id="tvCount">0</b>통 도착</div></header>
     <div id="wall"></div>
     <div class="tv-center" id="tvCenter"><div class="mbox" id="mbox">📮</div><p id="tvMsg">QR을 찍고 편지를 보내 주세요</p><small>선생님께 · 친구에게 · 최고의 순간 · 우리 반에게 · 내년의 나에게</small></div>
-    <div class="tv-qr" id="tvQr">${qrImg(link('write'))}<p>📱 찍고 편지 쓰기</p></div>
+    <div class="tv-qr" id="tvQr">${qrImg(link('write'))}<p>찍고 편지 쓰기</p></div>
     <div id="stage"></div>
-    <div class="tv-tools" id="tools"><button id="tFull">⛶ 전체화면</button><button id="tSound">🔕 소리 켜기</button>${db.kind==='demo'?'<button id="tTest">✉️ 테스트 편지</button>':''}</div>
+    <div class="tv-tools" id="tools"><button id="tFull">${ic('full')}전체화면</button><button id="tSound">${ic('mute')}소리 켜기</button>${db.kind==='demo'?`<button id="tTest">${ic('mail')}테스트 편지</button>`:''}</div>
     <div class="badge" id="tvBadge" hidden></div>
   </div>`;
   // 눈송이
@@ -2870,16 +2886,16 @@ function viewTV(db){
       else{const p=(e.requestFullscreen||e.webkitRequestFullscreen).call(e);if(p&&p.catch)p.catch(()=>{});}}catch(err){}};
   // 배경음악: 3분 가까운 곡이라 통째로 디코딩하지 않고 <audio>로 스트리밍 반복 (구형 전자칠판 메모리 절약)
   const bgm=new Audio('The_Last_Page_of_June.mp3');bgm.loop=true;bgm.volume=.35;bgm.preload='none';
-  $('#tSound').onclick=()=>{if(audio){audio.close();audio=null;bgm.pause();$('#tSound').textContent='🔕 소리 켜기';}else{audio=new(window.AudioContext||window.webkitAudioContext)();$('#tSound').textContent='🔔 소리 켜짐';chime();const p=bgm.play();if(p&&p.catch)p.catch(()=>{});}};
+  $('#tSound').onclick=()=>{if(audio){audio.close();audio=null;bgm.pause();$('#tSound').innerHTML=ic('mute')+'소리 켜기';}else{audio=new(window.AudioContext||window.webkitAudioContext)();$('#tSound').innerHTML=ic('vol')+'소리 켜짐';chime();const p=bgm.play();if(p&&p.catch)p.catch(()=>{});}};
   if($('#tTest'))$('#tTest').onclick=()=>{const s=SAMPLES[Math.floor(Math.random()*SAMPLES.length)];db.add(Object.assign({},s,{ts:Date.now(),status:'ok'}));};
   let mt;addEventListener('mousemove',()=>{$('#tools').classList.add('show');clearTimeout(mt);mt=setTimeout(()=>$('#tools').classList.remove('show'),2500);});
   function chime(){if(!audio)return;const t=audio.currentTime;[784,1175,1568].forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=f;
     g.gain.setValueAtTime(0,t+i*.13);g.gain.linearRampToValueAtTime(.18,t+i*.13+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*.13+.8);o.connect(g).connect(audio.destination);o.start(t+i*.13);o.stop(t+i*.13+.9);});}
   function badge(){
     const b=$('#tvBadge');const msg=[];
-    if(db.kind==='demo')msg.push(fbError?'⚠️ Firebase 연결 실패 · 데모 모드':'🧪 데모 모드 · 같은 브라우저 탭끼리만 연결돼요');
-    if(S.paused)msg.push('⏸ 잠시 멈춤');
-    b.hidden=!msg.length;b.textContent=msg.join('  ·  ');
+    if(db.kind==='demo')msg.push(fbError?'<i class="dot err"></i>Firebase 연결 실패 · 데모 모드':'<i class="dot wait"></i>데모 모드 · 같은 브라우저 탭끼리만 연결돼요');
+    if(S.paused)msg.push('<i class="dot off"></i>잠시 멈춤');
+    b.hidden=!msg.length;b.innerHTML=msg.join('&nbsp;&nbsp;·&nbsp;&nbsp;');
   }
   /* --- 벽 배치 --- */
   let slots=[],sw=100;
@@ -2938,7 +2954,7 @@ function viewTV(db){
     const card=document.createElement('div');card.className='card-wrap';card.innerHTML=renderLetter(l);card.style.opacity=0;card.style.fontSize=cardFont();
     const front=document.createElement('div');front.className='env';front.style.cssText=`--ew:${ew}px;--eh:${eh}px`;
     front.innerHTML=`<div class="env-front"><div class="pocket"></div><div class="env-to">To. ${T.id==='friend'?esc(l.to||'친구'):T.short}</div><div class="env-stamp">${T.icon}</div></div><div class="env-flap"></div>`;
-    const banner=document.createElement('div');banner.className='arrive';banner.textContent='💌 새 편지가 도착했어요!';banner.style.opacity=0;
+    const banner=document.createElement('div');banner.className='arrive';banner.textContent='새 편지가 도착했어요!';banner.style.opacity=0;
     stage.append(back,card,front,banner);stage.classList.add('dark');
     const {w:cw}=measure(card),s=ew*.8/cw;
     card.style.transform=`translateY(${eh*.1}px) scale(${s})`;
@@ -3023,7 +3039,7 @@ function viewAdmin(db){
 }
 function adminLogin(auth){
   $('#app').innerHTML=`<div class="panel"><div class="panel-in" style="max-width:380px;padding-top:12vh;text-align:center">
-    <h1>🔧 교사 관리</h1><p style="opacity:.7">${esc(CONFIG.className)} 우체통</p>
+    <h1>교사 관리</h1><p style="opacity:.7">${esc(CONFIG.className)} 우체통</p>
     <div class="box"><input type="password" id="pin" placeholder="관리 번호" style="width:100%;text-align:center" autocomplete="current-password">
     <button class="pbtn" id="pinGo" style="width:100%;margin-top:10px">들어가기</button><p class="err" id="pinErr" style="color:var(--red)"></p></div></div></div>`;
   const ok=()=>{
@@ -3046,9 +3062,9 @@ function adminPanel(db,auth){
   ['add','update','remove','clear','setSettings'].forEach(k=>{db[k]=W(_db[k]);});
   let S=settingsOf(),letters={},filter='all';
   $('#app').innerHTML=`<div class="panel"><div class="panel-in">
-    <div class="row" style="justify-content:space-between"><div><h1>🔧 교사 관리</h1>
-      <p style="margin:0;opacity:.7">방 코드 <b>${esc(ROOM)}</b> <span class="status ${db.kind==='demo'?'demo':''}">${db.kind==='demo'?'🧪 데모 모드':'🔥 Firebase 연결됨'}</span></p></div>
-      <div class="row"><a class="pbtn" href="${link('tv')}" target="_blank">📺 TV 화면</a><a class="pbtn red" href="${link('write')}" target="_blank">✍️ 학생 화면</a><a class="pbtn gold" href="${link('print')}" target="_blank">🖨 모아보기 인쇄</a>${auth?'<button class="pbtn line" id="logout">로그아웃</button>':''}</div></div>
+    <div class="row" style="justify-content:space-between"><div><h1>교사 관리</h1>
+      <p style="margin:0;opacity:.7">방 코드 <b>${esc(ROOM)}</b> <span class="status ${db.kind==='demo'?'demo':''}">${db.kind==='demo'?'<i class="dot wait"></i>데모 모드':'<i class="dot ok"></i>Firebase 연결됨'}</span></p></div>
+      <div class="row"><a class="pbtn line" href="${link('tv')}" target="_blank">${ic('tv')}TV 화면</a><a class="pbtn line" href="${link('write')}" target="_blank">${ic('pen')}학생 화면</a><a class="pbtn line" href="${link('print')}" target="_blank">${ic('print')}모아보기 인쇄</a>${auth?'<button class="pbtn line" id="logout">로그아웃</button>':''}</div></div>
     <div class="box"><h2>화면 설정</h2>
       <div class="row" style="margin-bottom:12px"><input type="text" id="sTitle" placeholder="제목 (예: 2학년 2반)" style="flex:1;min-width:160px">
         <input type="text" id="sSub" placeholder="부제목" style="flex:2;min-width:200px"><button class="pbtn" id="sSave">저장</button></div>
@@ -3058,8 +3074,8 @@ function adminPanel(db,auth){
       <div class="tabs" id="tabs"></div><div class="list" id="list"></div></div>
   </div></div>`;
   if($('#logout'))$('#logout').onclick=()=>auth.signOut().then(()=>location.reload());
-  const TG=[['approval','✅ 승인 후 공개','켜면 선생님이 승인한 편지만 TV에 떠요'],['paused','⏸ 화면 일시정지','새 편지를 잠시 멈춰 둬요'],
-            ['replay','🔁 지난 편지 다시 보기','조용할 때 지난 편지를 하나씩 띄워요'],['showQR','🔳 TV에 QR 표시','편지 받기를 마칠 때 끄세요']];
+  const TG=[['approval','승인 후 공개','켜면 선생님이 승인한 편지만 TV에 떠요'],['paused','화면 일시정지','새 편지를 잠시 멈춰 둬요'],
+            ['replay','지난 편지 다시 보기','조용할 때 지난 편지를 하나씩 띄워요'],['showQR','TV에 QR 표시','편지 받기를 마칠 때 끄세요']];
   function drawToggles(){
     $('#toggles').innerHTML=TG.map(([k,t,s])=>`<div class="tg"><span><b>${t}</b><small>${s}</small></span><button class="sw ${S[k]?'on':''}" data-k="${k}"></button></div>`).join('');
     $$('#toggles .sw').forEach(b=>b.onclick=()=>db.setSettings({[b.dataset.k]:!S[b.dataset.k]}));
@@ -3071,7 +3087,7 @@ function adminPanel(db,auth){
   function drawList(){
     const all=sortedLetters(letters).reverse(),c={all:all.length,pending:0,ok:0,hidden:0};all.forEach(l=>c[l.status]=(c[l.status]||0)+1);
     $('#cntAll').textContent=`(${all.length}통)`;
-    const tabs=[['all','전체'],['pending','⏳ 대기'],['ok','✅ 공개'],['hidden','🙈 숨김']];
+    const tabs=[['all','전체'],['pending','<i class="dot wait"></i>대기'],['ok','<i class="dot ok"></i>공개'],['hidden','<i class="dot off"></i>숨김']];
     $('#tabs').innerHTML=tabs.map(([k,n])=>`<button class="${filter===k?'on':''}" data-f="${k}">${n} ${c[k]||0}</button>`).join('');
     $$('#tabs button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;drawList();});
     const list=all.filter(l=>filter==='all'||l.status===filter);
@@ -3079,10 +3095,10 @@ function adminPanel(db,auth){
     $('#list').innerHTML=list.length?list.map(l=>`<div class="item"><div class="meta"><span class="tagS ${l.status}">${lbl[l.status]||l.status}</span>
       <span>${new Date(l.ts).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})}${l.anon&&l.from?'':''} · 기기 ${esc((l.dev||'').slice(0,4))}</span></div>
       <div class="mini">${renderLetter(l)}</div><div class="row">
-      ${l.status!=='ok'?`<button class="pbtn sm" data-a="ok" data-id="${l.id}">✅ 공개</button>`:`<button class="pbtn sm gold" data-a="spot" data-id="${l.id}">📺 다시 띄우기</button>`}
-      ${l.status!=='hidden'?`<button class="pbtn line sm" data-a="hidden" data-id="${l.id}">🙈 숨기기</button>`:''}
+      ${l.status!=='ok'?`<button class="pbtn sm" data-a="ok" data-id="${l.id}">공개</button>`:`<button class="pbtn line sm" data-a="spot" data-id="${l.id}">TV에 다시 띄우기</button>`}
+      ${l.status!=='hidden'?`<button class="pbtn line sm" data-a="hidden" data-id="${l.id}">숨기기</button>`:''}
       <button class="pbtn line sm" data-a="del" data-id="${l.id}" style="color:var(--red)">삭제</button></div></div>`).join('')
-      :'<p style="opacity:.6">아직 편지가 없어요 📭</p>';
+      :'<p style="opacity:.6">아직 편지가 없어요</p>';
     $$('#list [data-a]').forEach(b=>b.onclick=()=>{const id=b.dataset.id,a=b.dataset.a;
       if(a==='del'){if(confirm('이 편지를 삭제할까요?'))db.remove(id);}
       else if(a==='spot')db.setSettings({spotlight:{id,at:Date.now()}});
@@ -3099,7 +3115,7 @@ function viewPrint(db){
     const vis=sortedLetters(letters).filter(l=>l.status==='ok');const pages=[];
     for(let i=0;i<vis.length;i+=6)pages.push(vis.slice(i,i+6));
     if(!pages.length)pages.push([]);
-    $('#app').innerHTML=`<div id="print"><div class="print-bar"><button class="pbtn red" onclick="print()">🖨 인쇄 / PDF 저장</button></div>
+    $('#app').innerHTML=`<div id="print"><div class="print-bar"><button class="pbtn red" onclick="print()">${ic('print')}인쇄 / PDF 저장</button></div>
       ${pages.map((p,pi)=>`<section class="pg"><div class="pg-h"><h2>📮 ${esc(S.title)} 우체통</h2><span>${esc(S.subtitle)} · ${pi+1}/${pages.length}</span></div>
       <div class="pg-grid">${p.map(l=>`<div class="pg-cell">${renderLetter(l)}</div>`).join('')}</div></section>`).join('')}</div>`;
   };
