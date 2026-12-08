@@ -2386,6 +2386,10 @@ button{font-family:inherit;cursor:pointer}
 .lt-moment{background:#FFFEFA;padding:.9em .9em 1em;border-radius:.2em;transform:rotate(1deg)}
 .pol-photo{position:relative;height:7.2em;border-radius:.15em;display:grid;align-items:center;justify-items:center;overflow:hidden;
   background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.65),transparent 45%),linear-gradient(160deg,var(--paper),var(--accent2))}
+.pol-img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block}
+.pol-tag{z-index:1}
+.st-img{display:block;width:100%;height:38%;object-fit:cover;margin-top:.25em;border-radius:.1em;flex:none}
+.stamp-in.has-photo .st-txt{-webkit-line-clamp:2}
 .pol-emo{font-size:3.6em;letter-spacing:.1em;filter:drop-shadow(0 .05em .08em rgba(0,0,0,.25))}
 .pol-tag{position:absolute;left:.6em;bottom:.5em;font-family:'Jua';font-size:.85em;color:#fff;background:rgba(0,0,0,.28);padding:.15em .55em;border-radius:1em}
 .lt-moment .lt-body{min-height:3em;text-align:center}
@@ -2449,7 +2453,7 @@ button{font-family:inherit;cursor:pointer}
 #stage{position:fixed;top:0;right:0;bottom:0;left:0;z-index:5;display:grid;align-items:center;justify-items:center;pointer-events:none}
 #stage>*{grid-area:1/1}
 #stage.dark{background:rgba(10,16,30,.55);transition:background .5s}
-.card-wrap{font-size:2.75vw;font-size:min(2.75vw,4.3vh);will-change:transform}
+.card-wrap{font-size:2.75vw;font-size:min(2.75vw,3.3vh);will-change:transform}
 .arrive{font-family:'Jua';font-size:3.4vh;color:var(--gold);align-self:start;margin-top:16vh;text-shadow:0 .3vh 0 rgba(0,0,0,.3)}
 .env{position:relative;width:var(--ew);height:var(--eh)}
 .env-back{position:absolute;top:0;right:0;bottom:0;left:0;background:#E7C99A;border-radius:1vh;box-shadow:0 2vh 4vh rgba(0,0,0,.4)}
@@ -2493,6 +2497,9 @@ button{font-family:inherit;cursor:pointer}
 .tpl-card>span>b+span{font-size:13px;opacity:.65}
 .pv{font-size:4.1vw;font-size:min(4.1vw,19px);display:flex;justify-content:center;padding:1.2em .6em 1em}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
+.row-photo{display:flex;gap:8px}
+.row-photo .btn{flex:1;padding:12px;font-size:15px}
+.photo-note{font-size:12px;opacity:.65;margin:6px 0 0}
 .chip{border:2px solid #e8e2d6;background:#fff;border-radius:22px;padding:8px 14px;font-size:14px;display:flex;align-items:center;gap:6px}
 .chip.on{border-color:var(--red);background:#FFF0EE;color:var(--red-d);font-weight:700}
 .chip i{width:18px;height:18px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
@@ -2581,7 +2588,7 @@ button{font-family:inherit;cursor:pointer}
 <body>
 <div id="app"><div id="boot" style="padding:40px;text-align:center;font-size:20px;color:#555">📮 불러오는 중…</div></div>
 <!-- 버전 규칙: 수정할 때마다 올리기 (작은 수정 v1.0→v1.1, 주요 기능 추가 v2.0) -->
-<footer id="sitefoot">© 2026 MINARI STUDIO. All rights reserved.<span class="sep">|</span>Class Mailbox Web App v1.4<br></footer>
+<footer id="sitefoot">© 2026 MINARI STUDIO. All rights reserved.<span class="sep">|</span>Class Mailbox Web App v2.0<br></footer>
 <div id="fatal" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:99;background:#B8352B;color:#fff;padding:14px 18px;font-size:16px;line-height:1.5"></div>
 <script>
 window.addEventListener('error',function(e){ if(!e||!e.message)return;
@@ -2603,7 +2610,7 @@ const TEMPLATES = [
     colors:[ {n:'하늘',paper:'#DDEEFF',line:'rgba(47,111,201,.13)',accent:'#2F6FC9',ink:'#1F3350'},
              {n:'민트',paper:'#DDF3E8',line:'rgba(31,138,91,.13)',accent:'#1F8A5B',ink:'#1F3A2E'},
              {n:'라벤더',paper:'#ECE5FF',line:'rgba(106,76,194,.13)',accent:'#6A4CC2',ink:'#2E2650'} ] },
-  { id:'moment', name:'올해 최고의 순간', short:'최고의 순간', icon:'📸', desc:'우리 반 최고의 장면은? (스티커가 사진이 돼요)',
+  { id:'moment', name:'올해 최고의 순간', short:'최고의 순간', icon:'📸', desc:'우리 반 최고의 장면은? (사진이나 스티커를 넣어요)',
     ph:'체육대회 때 다 같이 소리 지른 순간!',
     colors:[ {n:'노을',paper:'#FFD3B0',accent2:'#FF8F7A',accent:'#E0573F',ink:'#3A2A22'},
              {n:'바다',paper:'#BFE3FF',accent2:'#7FB6F2',accent:'#2F6FC9',ink:'#1F2E44'},
@@ -2672,6 +2679,28 @@ function colorStyle(l){
   const T=TPL[l.tpl]||TEMPLATES[0], C=T.colors[l.color||0]||T.colors[0];
   return `--paper:${C.paper};--ink:${C.ink};--accent:${C.accent};--accent2:${C.accent2||C.accent};--line:${C.line||'rgba(0,0,0,.12)'}`;
 }
+/* ================= 사진 (최고의 순간) ================= */
+// 사진은 폰에서 작게 줄여 데이터베이스에 글자(dataURL)로 함께 저장. 규칙(database.rules.json)의 150000자 제한과 맞춤.
+const PHOTO_MAX=140000;
+const isPhoto=p=>typeof p==='string'&&p.length<=150000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(p);
+function shrinkPhoto(file){
+  return new Promise((res,rej)=>{
+    const url=URL.createObjectURL(file),im=new Image();
+    im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('load'));};
+    im.onload=()=>{
+      URL.revokeObjectURL(url);
+      let M=640,u='';
+      for(let tries=0;tries<3;tries++,M=Math.round(M*.75)){ // 640 → 480 → 360px
+        const k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement('canvas');
+        c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));
+        const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);
+        for(let q=.72;q>.3;q-=.12){u=c.toDataURL('image/jpeg',q);if(u.length<=PHOTO_MAX)return res(u);}
+      }
+      rej(new Error('big'));
+    };
+    im.src=url;
+  });
+}
 function fromName(l){return l.anon||!String(l.from||'').trim()?'익명의 친구':esc(l.from);}
 function renderLetter(l){
   const T=TPL[l.tpl]||TEMPLATES[0], st=colorStyle(l);
@@ -2681,9 +2710,10 @@ function renderLetter(l){
     case 'friend': return `<div class="lt lt-friend" style="${st}"><i class="tape"></i>
       <div class="lt-head"><span class="lt-to">To. ${esc(l.to||'친구')}에게</span></div>
       <div class="lt-body">${text}</div><div class="lt-from">From. ${from}</div>${S}</div>`;
-    case 'moment': return `<div class="lt lt-moment" style="${st}">
-      <div class="pol-photo"><div class="pol-emo">${stk.length?stk.join(''):'📸'}</div><span class="pol-tag">📸 올해 최고의 순간</span></div>
-      <div class="lt-body">${text}</div><div class="lt-from">- ${from} -</div></div>`;
+    case 'moment': {const ph=isPhoto(l.photo); // 사진이 있으면 사진 칸에 사진, 스티커는 모서리로
+      return `<div class="lt lt-moment" style="${st}">
+      <div class="pol-photo">${ph?`<img class="pol-img" alt="" src="${l.photo}">`:`<div class="pol-emo">${stk.length?stk.join(''):'📸'}</div>`}<span class="pol-tag">📸 올해 최고의 순간</span></div>
+      <div class="lt-body">${text}</div><div class="lt-from">- ${from} -</div>${ph?S:''}</div>`;}
     case 'class': return `<div class="lt lt-class" style="${st}"><div class="pc-in">
       <div class="pc-top"><span class="lt-to">To. 우리 반<br>친구들 모두에게</span><div class="postmark"><span>2026</span><b>THANK</b><span>YOU ♥</span></div></div>
       <div class="lt-body">${text}</div><div class="lt-from">From. ${from}</div></div>${S}</div>`;
@@ -2699,8 +2729,9 @@ function renderStamp(l){
   const T=TPL[l.tpl]||TEMPLATES[0];
   const top=T.id==='friend'?`To. ${esc(l.to||'친구')}`:T.short;
   const icon=(l.stk&&l.stk[0])||T.icon;
-  return `<div class="stamp-in" style="${colorStyle(l)}"><div class="st-top"><span>${icon}</span><em>${top}</em></div>
-    <div class="st-txt">${esc(l.text||'')}</div><div class="st-from">${T.id==='future'?'2026년의 나':fromName(l)}</div></div>`;
+  const ph=T.id==='moment'&&isPhoto(l.photo);
+  return `<div class="stamp-in${ph?' has-photo':''}" style="${colorStyle(l)}"><div class="st-top"><span>${icon}</span><em>${top}</em></div>
+    ${ph?`<img class="st-img" alt="" src="${l.photo}">`:''}<div class="st-txt">${esc(l.text||'')}</div><div class="st-from">${T.id==='future'?'2026년의 나':fromName(l)}</div></div>`;
 }
 
 /* ================= 데이터 연결 (Firebase / 데모) ================= */
@@ -2788,13 +2819,17 @@ function viewHome(db){
 /* ================= 학생 작성 화면 ================= */
 function viewWrite(db){
   let S=settingsOf(), step=1;
-  const d={tpl:null,color:0,stk:[],text:'',to:'',from:localStorage.getItem('mb_name')||'',anon:false};
+  const d={tpl:null,color:0,stk:[],text:'',to:'',from:localStorage.getItem('mb_name')||'',anon:false,photo:''};
   const dev=localStorage.getItem('mb_dev')||(localStorage.setItem('mb_dev',Math.random().toString(36).slice(2,10)),localStorage.getItem('mb_dev'));
   $('#app').innerHTML=`<div id="write"><div class="w-wrap">
     <header class="w-head"><div class="w-logo">📮</div><div><h1 id="wTitle"></h1><p id="wSub"></p></div></header>
     <div class="steps" id="steps"><span>1 편지지</span><span>2 꾸미기</span><span>3 쓰기</span></div>
     <section id="ws1"><h2>어떤 편지를 쓸까요?</h2><div class="tpl-grid" id="tplGrid"></div></section>
     <section id="ws2" hidden><div class="pv" id="pv2"></div>
+      <div id="photoWrap" hidden><h3>사진 <small>(선택 · 친구 얼굴은 허락받고 넣어요)</small></h3>
+        <div class="row-photo"><button class="btn ghost" id="photoPick" type="button">사진 넣기</button><button class="btn ghost" id="photoDel" type="button" hidden>사진 빼기</button></div>
+        <input type="file" id="inPhoto" accept="image/*" hidden>
+        <p class="photo-note" id="photoMsg">사진이 있는 편지는 선생님이 확인한 뒤에 TV에 펼쳐져요</p></div>
       <h3>편지지 색</h3><div class="chips" id="colorChips"></div>
       <h3>스티커 <small>(최대 2개 · 다시 누르면 빠져요)</small></h3><div class="chips" id="stkChips"></div>
       <div class="nav"><button class="btn ghost" data-go="1">이전</button><button class="btn" data-go="3">다음</button></div></section>
@@ -2811,8 +2846,18 @@ function viewWrite(db){
   let sReady;const sReadyP=new Promise(r=>{sReady=r;});
   db.onSettings(raw=>{S=settingsOf(raw);sReady();$('#wTitle').textContent=`${S.title} 우체통`;$('#wSub').textContent=S.subtitle;});
   $('#tplGrid').innerHTML=TEMPLATES.map(t=>`<button class="tpl-card" data-t="${t.id}">
-    <span class="tpl-pv">${renderLetter({tpl:t.id,color:0,stk:[],text:t.ph,to:'',from:'',anon:true})}</span><span><b>${t.name}</b><span>${t.desc}</span></span></button>`).join('');
-  $$('.tpl-card').forEach(b=>b.onclick=()=>{d.tpl=b.dataset.t;d.color=0;go(2);});
+    <span class="tpl-pv" aria-hidden="true">${renderLetter({tpl:t.id,color:0,stk:[],text:t.ph,to:'',from:'',anon:true})}</span><span><b>${t.name}</b><span>${t.desc}</span></span></button>`).join('');
+  $$('.tpl-card').forEach(b=>b.onclick=()=>{d.tpl=b.dataset.t;d.color=0;if(d.tpl!=='moment')d.photo='';go(2);});
+  const inPhoto=$('#inPhoto');
+  $('#photoPick').onclick=()=>{inPhoto.value='';inPhoto.click();};
+  $('#photoDel').onclick=()=>{d.photo='';chips();pv();};
+  inPhoto.onchange=async()=>{
+    const f=inPhoto.files&&inPhoto.files[0];if(!f)return;
+    const msg=$('#photoMsg');msg.textContent='사진을 줄이는 중…';
+    try{d.photo=await shrinkPhoto(f);msg.textContent='사진이 있는 편지는 선생님이 확인한 뒤에 TV에 펼쳐져요';}
+    catch(e){msg.textContent='이 사진은 넣을 수 없어요. 다른 사진을 골라 주세요';}
+    chips();pv();
+  };
   $$('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go));
   const inTo=$('#inTo'),inText=$('#inText'),inFrom=$('#inFrom'),inAnon=$('#inAnon');
   inFrom.value=d.from;
@@ -2823,6 +2868,7 @@ function viewWrite(db){
   function pv(){const h=renderLetter(d);$('#pv2').innerHTML=h;$('#pv3').innerHTML=h;}
   function chips(){
     const T=TPL[d.tpl];
+    $('#photoWrap').hidden=T.id!=='moment';$('#photoPick').textContent=d.photo?'사진 바꾸기':'사진 넣기';$('#photoDel').hidden=!d.photo;
     $('#colorChips').innerHTML=T.colors.map((c,i)=>`<button class="chip ${i===d.color?'on':''}" data-c="${i}"><i style="background:${c.paper}"></i>${c.n}</button>`).join('');
     $$('#colorChips .chip').forEach(b=>b.onclick=()=>{d.color=+b.dataset.c;chips();pv();});
     $('#stkChips').innerHTML=STICKERS.map(s=>`<button class="chip stk ${d.stk.includes(s)?'on':''}" data-s="${s}">${s}</button>`).join('');
@@ -2849,18 +2895,20 @@ function viewWrite(db){
     if(wait>0)return err.textContent=`${Math.ceil(wait/1000)}초 뒤에 보낼 수 있어요`;
     const btn=$('#btnSend');btn.disabled=true;btn.textContent='보내는 중…';
     await Promise.race([sReadyP,sleep(4000)]);
+    const hasPhoto=d.tpl==='moment'&&isPhoto(d.photo);
     const letter={tpl:d.tpl,color:d.color,stk:d.stk.slice(0,2),text,to:TPL[d.tpl].needTo?d.to.trim():'',from:d.anon?'':d.from.trim(),anon:d.anon,
-      ts:Date.now(),status:S.approval?'pending':'ok',dev};
+      ts:Date.now(),status:(S.approval||hasPhoto)?'pending':'ok',dev}; // 사진 편지는 승인 모드와 상관없이 항상 대기
+    if(hasPhoto)letter.photo=d.photo;
     try{
       await Promise.race([db.add(letter),sleep(8000).then(()=>{throw new Error('timeout');})]);
       localStorage.setItem('mb_last',Date.now());if(!d.anon)localStorage.setItem('mb_name',d.from.trim());
       const card=$('#pv3 .lt');card&&card.classList.add('flyout');await sleep(850);
-      $('#doneMsg').innerHTML=S.approval?'선생님이 확인한 뒤에<br>TV 화면에 편지가 펼쳐져요':'지금 TV 화면을 봐 주세요!<br>내 편지가 곧 펼쳐져요';
+      $('#doneMsg').innerHTML=letter.status==='pending'?'선생님이 확인한 뒤에<br>TV 화면에 편지가 펼쳐져요':'지금 TV 화면을 봐 주세요!<br>내 편지가 곧 펼쳐져요';
       go(4);
     }catch(e){err.textContent='전송에 실패했어요. 와이파이를 확인하고 다시 눌러 주세요.';}
     btn.disabled=false;btn.textContent='우체통에 넣기';
   };
-  $('#btnAgain').onclick=()=>{Object.assign(d,{tpl:null,color:0,stk:[],text:'',to:''});inText.value='';inTo.value='';$('#cnt').textContent=0;go(1);};
+  $('#btnAgain').onclick=()=>{Object.assign(d,{tpl:null,color:0,stk:[],text:'',to:'',photo:''});inText.value='';inTo.value='';$('#cnt').textContent=0;go(1);};
   go(1);
 }
 
@@ -2943,7 +2991,7 @@ function viewTV(db){
     first=false;if(vis.length>slots.length)computeSlots();layout();processQueue();
   }
   /* --- 연출 --- */
-  const cardFont=()=>Math.min(innerWidth*.0275,innerHeight*.043)+'px';
+  const cardFont=()=>Math.min(innerWidth*.0275,innerHeight*.033)+'px';
   function measure(card){const r=card.getBoundingClientRect();return{w:r.width,h:r.height};}
   async function revealNew(l){
     const stage=$('#stage');stage.innerHTML='';lastAct=Date.now();

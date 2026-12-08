@@ -10,7 +10,7 @@
           ".write": "auth != null",
           "$id": {
             ".write": "auth != null || (!data.exists() && newData.exists())",
-            ".validate": "newData.hasChildren(['tpl', 'text', 'ts', 'status']) && newData.child('text').isString() && newData.child('text').val().length <= 200 && (auth != null || (root.child('rooms/' + $room + '/settings/approval').val() == true && newData.child('status').val() == 'pending') || (root.child('rooms/' + $room + '/settings/approval').val() != true && newData.child('status').val() == 'ok'))"
+            ".validate": "newData.hasChildren(['tpl', 'text', 'ts', 'status']) && newData.child('text').isString() && newData.child('text').val().length <= 200 && (!newData.child('photo').exists() || (newData.child('photo').isString() && newData.child('photo').val().beginsWith('data:image/jpeg;base64,') && newData.child('photo').val().length <= 150000)) && (auth != null || (newData.child('photo').exists() && newData.child('status').val() == 'pending') || (!newData.child('photo').exists() && ((root.child('rooms/' + $room + '/settings/approval').val() == true && newData.child('status').val() == 'pending') || (root.child('rooms/' + $room + '/settings/approval').val() != true && newData.child('status').val() == 'ok'))))"
           }
         }
       }
