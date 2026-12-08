@@ -2386,7 +2386,9 @@ button{font-family:inherit;cursor:pointer}
 .lt-moment{background:#FFFEFA;padding:.9em .9em 1em;border-radius:.2em;transform:rotate(1deg)}
 .pol-photo{position:relative;height:7.2em;border-radius:.15em;display:grid;align-items:center;justify-items:center;overflow:hidden;
   background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.65),transparent 45%),linear-gradient(160deg,var(--paper),var(--accent2))}
-.pol-img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;display:block}
+/* 사진이 있으면 사진 비율 그대로 (자르지 않음). 세로 사진이 너무 길어지지 않게 높이만 제한 */
+.pol-photo.has-img{height:auto;display:block}
+.pol-img{display:block;width:100%;height:auto;max-height:14em;object-fit:contain}
 .pol-tag{z-index:1}
 .st-img{display:block;width:100%;height:38%;object-fit:cover;margin-top:.25em;border-radius:.1em;flex:none}
 .stamp-in.has-photo .st-txt{-webkit-line-clamp:2}
@@ -2434,6 +2436,7 @@ button{font-family:inherit;cursor:pointer}
   background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:4vmin 4vmin}
 .tv-head{position:absolute;left:0;right:0;top:0;padding:2.2vh 3vw 0;display:flex;justify-content:space-between;align-items:flex-start;z-index:3}
 .tv-head h1{font-family:'Jua';font-size:5vh;margin:0;letter-spacing:.02em;text-shadow:0 .3vh 0 rgba(0,0,0,.25)}
+.tv-head h1 svg{height:1.15em;width:auto;vertical-align:-.2em;margin-right:.3em}
 .tv-head p{margin:.4vh 0 0;font-size:2.3vh;opacity:.8}
 .tv-count{font-family:'Jua';font-size:3vh;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);padding:1vh 2vh;border-radius:5vh;white-space:nowrap}
 .tv-count b{color:var(--gold);font-size:1.3em;font-weight:400}
@@ -2465,7 +2468,12 @@ button{font-family:inherit;cursor:pointer}
 #stage>*{grid-area:1/1}
 #stage.dark{background:rgba(10,16,30,.55);transition:background .5s}
 .card-wrap{font-size:2.75vw;font-size:min(2.75vw,3.3vh);will-change:transform}
-.arrive{font-family:'Jua';font-size:3.4vh;color:var(--gold);align-self:start;margin-top:16vh;text-shadow:0 .3vh 0 rgba(0,0,0,.3)}
+/* 새 편지 알림: 빨간 바탕 흰 글씨 알약. 연출 중에는 위 제목을 숨기고 맨 위에 둠 */
+.arrive{font-family:'Jua';font-size:3.2vh;color:#fff;background:var(--red);padding:1vh 3.2vh;border-radius:5vh;align-self:start;margin-top:4vh;
+  box-shadow:0 .6vh 1.8vh rgba(0,0,0,.4);white-space:nowrap}
+.tv-head{transition:opacity .4s}
+#tv.revealing .tv-head{opacity:0}
+.stamp{cursor:pointer}
 .env{position:relative;width:var(--ew);height:var(--eh)}
 .env-back{position:absolute;top:0;right:0;bottom:0;left:0;background:#E7C99A;border-radius:1vh;box-shadow:0 2vh 4vh rgba(0,0,0,.4)}
 .env-front{position:absolute;top:0;right:0;bottom:0;left:0;pointer-events:none}
@@ -2599,7 +2607,7 @@ button{font-family:inherit;cursor:pointer}
 <body>
 <div id="app"><div id="boot" style="padding:40px;text-align:center;font-size:20px;color:#555">📮 불러오는 중…</div></div>
 <!-- 버전 규칙: 수정할 때마다 올리기 (작은 수정 v1.0→v1.1, 주요 기능 추가 v2.0) -->
-<footer id="sitefoot">© 2026 MINARI STUDIO. All rights reserved.<span class="sep">|</span>Class Mailbox Web App v2.1<br></footer>
+<footer id="sitefoot">© 2026 MINARI STUDIO. All rights reserved.<span class="sep">|</span>Class Mailbox Web App v2.2<br></footer>
 <div id="fatal" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:99;background:#B8352B;color:#fff;padding:14px 18px;font-size:16px;line-height:1.5"></div>
 <script>
 window.addEventListener('error',function(e){ if(!e||!e.message)return;
@@ -2657,6 +2665,16 @@ const ICONS={
   mute:'<path d="M11 5L6 9H2v6h4l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/>',
   mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/>'
 };
+// TV 가운데 우체통·제목 옆 우체통 (투입구가 비어 있는 그림)
+const MAILBOX_SVG=`<svg viewBox="0 0 200 220" aria-hidden="true">
+  <ellipse cx="100" cy="214" rx="46" ry="5" fill="rgba(0,0,0,.25)"/>
+  <rect x="89" y="140" width="22" height="74" rx="4" fill="#B8352B"/>
+  <path d="M36 148V96a64 64 0 0 1 128 0v52z" fill="#E04B3F"/>
+  <path d="M52 92a50 50 0 0 1 30-42" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="7" stroke-linecap="round"/>
+  <rect x="36" y="134" width="128" height="14" fill="#C63F35"/>
+  <rect x="62" y="88" width="76" height="13" rx="6.5" fill="#5A1D18"/>
+  <rect x="164" y="66" width="7" height="64" rx="3.5" fill="#F2C14E"/><rect x="164" y="66" width="32" height="22" rx="4" fill="#F2C14E"/>
+</svg>`;
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
 function hash(s){let h=2166136261;for(const ch of String(s)){h^=ch.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;}
 function rng(seed){return()=>{seed=(seed+0x6D2B79F5)|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
@@ -2723,7 +2741,7 @@ function renderLetter(l){
       <div class="lt-body">${text}</div><div class="lt-from">From. ${from}</div>${S}</div>`;
     case 'moment': {const ph=isPhoto(l.photo); // 사진이 있으면 사진 칸에 사진, 스티커는 모서리로
       return `<div class="lt lt-moment" style="${st}">
-      <div class="pol-photo">${ph?`<img class="pol-img" alt="" src="${l.photo}">`:`<div class="pol-emo">${stk.length?stk.join(''):'📸'}</div>`}<span class="pol-tag">📸 올해 최고의 순간</span></div>
+      <div class="pol-photo${ph?' has-img':''}">${ph?`<img class="pol-img" alt="" src="${l.photo}">`:`<div class="pol-emo">${stk.length?stk.join(''):'📸'}</div>`}<span class="pol-tag">📸 올해 최고의 순간</span></div>
       <div class="lt-body">${text}</div><div class="lt-from">- ${from} -</div>${ph?S:''}</div>`;}
     case 'class': return `<div class="lt lt-class" style="${st}"><div class="pc-in">
       <div class="pc-top"><span class="lt-to">To. 우리 반<br>친구들 모두에게</span><div class="postmark"><span>2026</span><b>THANK</b><span>YOU ♥</span></div></div>
@@ -2931,15 +2949,7 @@ function viewTV(db){
     <div class="snow" id="snow"></div>
     <header class="tv-head"><div><h1 id="tvTitle"></h1><p id="tvSub"></p></div><div class="tv-count"><b id="tvCount">0</b>통 도착</div></header>
     <div id="wall"></div>
-    <div class="tv-center" id="tvCenter"><div class="mbox"><div class="mbox-in" id="mbox"><svg viewBox="0 0 200 220" aria-hidden="true">
-      <ellipse cx="100" cy="214" rx="46" ry="5" fill="rgba(0,0,0,.25)"/>
-      <rect x="89" y="140" width="22" height="74" rx="4" fill="#B8352B"/>
-      <path d="M36 148V96a64 64 0 0 1 128 0v52z" fill="#E04B3F"/>
-      <path d="M52 92a50 50 0 0 1 30-42" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="7" stroke-linecap="round"/>
-      <rect x="36" y="134" width="128" height="14" fill="#C63F35"/>
-      <rect x="62" y="88" width="76" height="13" rx="6.5" fill="#5A1D18"/>
-      <rect x="164" y="66" width="7" height="64" rx="3.5" fill="#F2C14E"/><rect x="164" y="66" width="32" height="22" rx="4" fill="#F2C14E"/>
-    </svg></div></div><p id="tvMsg">QR을 찍고 편지를 보내 주세요</p><small>선생님께 · 친구에게 · 최고의 순간 · 우리 반에게 · 내년의 나에게</small></div>
+    <div class="tv-center" id="tvCenter"><div class="mbox"><div class="mbox-in" id="mbox">${MAILBOX_SVG}</div></div><p id="tvMsg">QR을 찍고 편지를 보내 주세요</p><small>선생님께 · 친구에게 · 최고의 순간 · 우리 반에게 · 내년의 나에게</small></div>
     <div class="tv-qr" id="tvQr">${qrImg(link('write'))}<p>찍고 편지 쓰기</p></div>
     <div id="stage"></div>
     <div class="tv-tools" id="tools"><button id="tFull">${ic('full')}전체화면</button><button id="tSound">${ic('mute')}소리 켜기</button>${db.kind==='demo'?`<button id="tTest">${ic('mail')}테스트 편지</button>`:''}</div>
@@ -3004,6 +3014,8 @@ function viewTV(db){
     vis.forEach(l=>{
       let el=stamps.get(l.id);
       if(!el){el=document.createElement('div');el.className='stamp';el.style.setProperty('--rot',((hash(l.id)%17)-8)+'deg');$('#wall').append(el);stamps.set(l.id,el);
+        const id=l.id;el.onclick=()=>{ // 벽의 편지를 누르면 크게 보기
+          const cur=visible().find(x=>x.id===id);if(busy||!cur||!revealed.has(id))return;run(()=>replay(cur));};
         if(first){revealed.add(l.id);}else{el.classList.add('pending');queue.push(l);}}
       el.innerHTML=renderStamp(l);
     });
@@ -3012,6 +3024,16 @@ function viewTV(db){
   /* --- 연출 --- */
   const cardFont=()=>Math.min(innerWidth*.0275,innerHeight*.033)+'px';
   function measure(card){const r=card.getBoundingClientRect();return{w:r.width,h:r.height};}
+  // 편지가 화면 높이의 70%를 넘으면 글자 크기를 줄여 맞춤 (사진 편지·긴 편지가 알림과 겹치지 않게)
+  async function fitCard(card){
+    const im=card.querySelector('img');
+    if(im&&!im.complete)await new Promise(r=>{im.onload=im.onerror=r;setTimeout(r,1500);});
+    const h=measure(card).h,max=innerHeight*.7;
+    if(h>max)card.style.fontSize=(parseFloat(card.style.fontSize)*max/h)+'px';
+  }
+  // 정해진 시간만큼 보여 주되, 화면을 한 번 누르면 바로 닫기
+  function holdFor(ms){return new Promise(r=>{const tv=$('#tv');let t;const done=()=>{clearTimeout(t);tv.removeEventListener('click',done);r();};
+    t=setTimeout(done,ms);setTimeout(()=>tv.addEventListener('click',done),300);});}
   async function revealNew(l){
     const stage=$('#stage');stage.innerHTML='';lastAct=Date.now();
     $('#tvCenter').classList.add('hide');chime();
@@ -3022,7 +3044,8 @@ function viewTV(db){
     const front=document.createElement('div');front.className='env';front.style.cssText=`--ew:${ew}px;--eh:${eh}px`;
     front.innerHTML=`<div class="env-front"><div class="pocket"></div><div class="env-to">To. ${T.id==='friend'?esc(l.to||'친구'):T.short}</div><div class="env-stamp">${T.icon}</div></div><div class="env-flap"></div>`;
     const banner=document.createElement('div');banner.className='arrive';banner.textContent='새 편지가 도착했어요!';banner.style.opacity=0;
-    stage.append(back,card,front,banner);stage.classList.add('dark');
+    stage.append(back,card,front,banner);stage.classList.add('dark');$('#tv').classList.add('revealing');
+    await fitCard(card);
     const {w:cw}=measure(card),s=ew*.8/cw;
     card.style.transform=`translateY(${eh*.1}px) scale(${s})`;
     const inKf=[{transform:`translateY(${H*.75}px) rotate(-8deg)`},{transform:'translateY(0) rotate(0)'}];
@@ -3037,14 +3060,14 @@ function viewTV(db){
     anim(back,out,{duration:700,easing:'ease-in'});anim(front,out,{duration:700,easing:'ease-in'});
     await anim(card,[{transform:`translateY(${-eh*.62}px) scale(${s})`},{transform:'translateY(0) scale(1) rotate(-1deg)'}],{duration:750});
     const hold=Math.min(11000,4500+(l.text||'').length*80);
-    await sleep(hold);
+    await holdFor(hold);
     await flyTo(card,l,banner);
     revealed.add(l.id);layout();
   }
   async function flyTo(card,l,banner){
     const el=stamps.get(l.id),stage=$('#stage');
     if(banner)anim(banner,[{opacity:1},{opacity:0}],{duration:300});
-    stage.classList.remove('dark');
+    stage.classList.remove('dark');$('#tv').classList.remove('revealing');
     if(el){
       const r=el.getBoundingClientRect(),c=card.getBoundingClientRect();
       const dx=r.x+r.width/2-innerWidth/2,dy=r.y+r.height/2-innerHeight/2,sc=r.width/c.width;
@@ -3059,14 +3082,15 @@ function viewTV(db){
     const el=stamps.get(l.id);if(!el)return;
     const stage=$('#stage');stage.innerHTML='';lastAct=Date.now();
     const card=document.createElement('div');card.className='card-wrap';card.innerHTML=renderLetter(l);card.style.opacity=0;card.style.fontSize=cardFont();stage.append(card);
+    await fitCard(card);
     const r=el.getBoundingClientRect(),c=card.getBoundingClientRect();
     const dx=r.x+r.width/2-innerWidth/2,dy=r.y+r.height/2-innerHeight/2,sc=r.width/c.width;
-    $('#tvCenter').classList.add('hide');el.classList.add('dim');stage.classList.add('dark');
+    $('#tvCenter').classList.add('hide');el.classList.add('dim');stage.classList.add('dark');$('#tv').classList.add('revealing');
     await anim(card,[{transform:`translate(${dx}px,${dy}px) scale(${sc})`,opacity:.5},{transform:'translate(0,0) scale(1) rotate(1deg)',opacity:1}],{duration:900});
-    await sleep(Math.min(9000,4000+(l.text||'').length*60));
+    await holdFor(Math.min(9000,4000+(l.text||'').length*60));
     await flyTo(card,l);
   }
-  async function run(fn){busy=true;try{await fn();}catch(e){console.warn(e);$('#stage').innerHTML='';}busy=false;lastAct=Date.now();setTimeout(processQueue,500);}
+  async function run(fn){busy=true;try{await fn();}catch(e){console.warn(e);$('#stage').innerHTML='';$('#stage').classList.remove('dark');$('#tv').classList.remove('revealing');$('#tvCenter').classList.remove('hide');}busy=false;lastAct=Date.now();setTimeout(processQueue,500);}
   function processQueue(){
     if(busy||S.paused||!queue.length)return;
     const l=queue.shift();if(!stamps.has(l.id))return processQueue();
@@ -3095,7 +3119,7 @@ function viewTV(db){
   },3000);
   db.onSettings(raw=>{
     const prevQR=S.showQR;S=settingsOf(raw);
-    $('#tvTitle').textContent=`📮 ${S.title} 우체통`;$('#tvSub').textContent=S.subtitle;
+    $('#tvTitle').innerHTML=`${MAILBOX_SVG}${esc(S.title)} 우체통`;$('#tvSub').textContent=S.subtitle;
     $('#tvQr').hidden=!S.showQR;badge();
     if(prevQR!==S.showQR){computeSlots();layout();}
     const sp=S.spotlight;
