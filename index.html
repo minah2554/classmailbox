@@ -2440,8 +2440,19 @@ button{font-family:inherit;cursor:pointer}
 #wall{position:absolute;top:0;right:0;bottom:0;left:0;z-index:1}
 .tv-center{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);text-align:center;z-index:2;transition:opacity .5s}
 .tv-center.hide{opacity:0}
-.mbox{font-size:20vh;line-height:1;filter:drop-shadow(0 1.5vh 1.5vh rgba(0,0,0,.35));display:inline-block}
-.mbox.bump{animation:bump .7s ease} /* 편지가 도착할 때만 움직임 */
+/* 가운데 우체통: 바깥은 살랑살랑, 안쪽은 편지가 들어갈 때 통통 (기둥 아래가 중심) */
+.mbox{position:relative;display:inline-block;line-height:0;filter:drop-shadow(0 1.5vh 1.5vh rgba(0,0,0,.35));
+  transform-origin:50% 100%;animation:sway 4s ease-in-out infinite}
+.mbox-in{transform-origin:50% 100%}
+.mbox-in.bump{animation:bump .7s ease}
+.mbox svg{display:block;height:22vh;width:auto}
+@keyframes sway{0%,100%{transform:rotate(1.6deg)}50%{transform:rotate(-1.6deg)}}
+/* 밖에서 날아와 투입구로 들어가는 작은 봉투 */
+.mini-env{position:absolute;left:0;top:0;width:6vh;height:4vh;margin:-2vh 0 0 -3vh;background:#FFF6E5;border-radius:.4vh;
+  box-shadow:0 .6vh 1.2vh rgba(0,0,0,.3);pointer-events:none;z-index:3;overflow:hidden}
+.mini-env::before{content:"";position:absolute;left:0;right:0;top:0;height:60%;background:#EFDDBB;
+  -webkit-clip-path:polygon(0 0,100% 0,50% 100%);clip-path:polygon(0 0,100% 0,50% 100%)}
+.mini-env::after{content:"";position:absolute;right:.5vh;top:.5vh;width:1.1vh;height:1.3vh;background:var(--red)}
 @keyframes bump{30%{transform:scale(1.18) rotate(4deg)}60%{transform:scale(.95)}}
 .tv-center p{font-family:'Jua';font-size:3.2vh;margin:2vh 0 0;opacity:.9}
 .tv-center small{display:block;font-size:2.1vh;opacity:.6;margin-top:.8vh}
@@ -2588,7 +2599,7 @@ button{font-family:inherit;cursor:pointer}
 <body>
 <div id="app"><div id="boot" style="padding:40px;text-align:center;font-size:20px;color:#555">📮 불러오는 중…</div></div>
 <!-- 버전 규칙: 수정할 때마다 올리기 (작은 수정 v1.0→v1.1, 주요 기능 추가 v2.0) -->
-<footer id="sitefoot">© 2026 MINARI STUDIO. All rights reserved.<span class="sep">|</span>Class Mailbox Web App v2.0<br></footer>
+<footer id="sitefoot">© 2026 MINARI STUDIO. All rights reserved.<span class="sep">|</span>Class Mailbox Web App v2.1<br></footer>
 <div id="fatal" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:99;background:#B8352B;color:#fff;padding:14px 18px;font-size:16px;line-height:1.5"></div>
 <script>
 window.addEventListener('error',function(e){ if(!e||!e.message)return;
@@ -2920,7 +2931,15 @@ function viewTV(db){
     <div class="snow" id="snow"></div>
     <header class="tv-head"><div><h1 id="tvTitle"></h1><p id="tvSub"></p></div><div class="tv-count"><b id="tvCount">0</b>통 도착</div></header>
     <div id="wall"></div>
-    <div class="tv-center" id="tvCenter"><div class="mbox" id="mbox">📮</div><p id="tvMsg">QR을 찍고 편지를 보내 주세요</p><small>선생님께 · 친구에게 · 최고의 순간 · 우리 반에게 · 내년의 나에게</small></div>
+    <div class="tv-center" id="tvCenter"><div class="mbox"><div class="mbox-in" id="mbox"><svg viewBox="0 0 200 220" aria-hidden="true">
+      <ellipse cx="100" cy="214" rx="46" ry="5" fill="rgba(0,0,0,.25)"/>
+      <rect x="89" y="140" width="22" height="74" rx="4" fill="#B8352B"/>
+      <path d="M36 148V96a64 64 0 0 1 128 0v52z" fill="#E04B3F"/>
+      <path d="M52 92a50 50 0 0 1 30-42" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="7" stroke-linecap="round"/>
+      <rect x="36" y="134" width="128" height="14" fill="#C63F35"/>
+      <rect x="62" y="88" width="76" height="13" rx="6.5" fill="#5A1D18"/>
+      <rect x="164" y="66" width="7" height="64" rx="3.5" fill="#F2C14E"/><rect x="164" y="66" width="32" height="22" rx="4" fill="#F2C14E"/>
+    </svg></div></div><p id="tvMsg">QR을 찍고 편지를 보내 주세요</p><small>선생님께 · 친구에게 · 최고의 순간 · 우리 반에게 · 내년의 나에게</small></div>
     <div class="tv-qr" id="tvQr">${qrImg(link('write'))}<p>찍고 편지 쓰기</p></div>
     <div id="stage"></div>
     <div class="tv-tools" id="tools"><button id="tFull">${ic('full')}전체화면</button><button id="tSound">${ic('mute')}소리 켜기</button>${db.kind==='demo'?`<button id="tTest">${ic('mail')}테스트 편지</button>`:''}</div>
@@ -3034,7 +3053,7 @@ function viewTV(db){
       el.classList.remove('pending','dim');el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');
     }
     stage.innerHTML='';$('#tvCenter').classList.remove('hide');
-    $('#mbox').classList.remove('bump');void $('#mbox').offsetWidth;$('#mbox').classList.add('bump');
+    bumpBox();
   }
   async function replay(l){
     const el=stamps.get(l.id);if(!el)return;
@@ -3053,6 +3072,22 @@ function viewTV(db){
     const l=queue.shift();if(!stamps.has(l.id))return processQueue();
     run(()=>revealNew(l));
   }
+  function bumpBox(){const m=$('#mbox');m.classList.remove('bump');void m.offsetWidth;m.classList.add('bump');setTimeout(()=>m.classList.remove('bump'),750);}
+  // 쉬는 동안 가끔 작은 봉투가 화면 밖에서 날아와 투입구로 쏙 들어가요
+  async function dropIn(){
+    const c=$('#tvCenter'),svg=$('#mbox svg');if(!svg)return;
+    const cr=c.getBoundingClientRect(),r=svg.getBoundingClientRect(),side=Math.random()<.5?-1:1;
+    const e=document.createElement('div');e.className='mini-env';
+    e.style.left=(r.left-cr.left+r.width*.5)+'px';e.style.top=(r.top-cr.top+r.height*94/220)+'px'; // 투입구 가운데
+    c.append(e);
+    await anim(e,[
+      {transform:`translate(${side*55}vw,-38vh) rotate(${side*-28}deg) scale(1.3)`,offset:0},
+      {transform:`translate(${side*14}vw,-13vh) rotate(${side*-8}deg) scale(1.1)`,offset:.6},
+      {transform:'translate(0,-1.5vh) rotate(0) scale(1)',offset:.88},
+      {transform:'translate(0,0) scale(1,0)',offset:1}],{duration:1500,easing:'ease-in-out'});
+    e.remove();bumpBox();
+  }
+  setInterval(()=>{if(!busy&&!document.hidden&&!$('#tvCenter').classList.contains('hide'))dropIn();},7000);
   setInterval(()=>{ // 쉬는 시간엔 지난 편지 다시 보기
     if(busy||S.paused||queue.length||!S.replay||Date.now()-lastAct<20000)return;
     const vis=visible().filter(l=>revealed.has(l.id));if(!vis.length)return;
